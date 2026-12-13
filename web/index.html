@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chief, your office assistant</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <rect x="6" y="4" width="20" height="20" rx="4"/><path d="M6 15h20M10 28v-3M22 28v-3M11 20h1M20 20h1"/>
+      </svg>
+    </span>
+    <div>
+      <h1>Chief, your office assistant</h1>
+      <span class="preview">Preview mode: nothing is sent</span>
+    </div>
+  </div>
+  <form id="who-form" class="pickers">
+    <label id="size-label" hidden>Company <select id="size"></select></label>
+    <div class="combo" id="combo">
+      <label for="login">Login</label>
+      <input id="login" type="text" spellcheck="false" autocomplete="off" role="combobox"
+             aria-expanded="false" aria-controls="riders" aria-autocomplete="list" placeholder="Search login or name">
+      <button type="button" id="riders-open" aria-label="Show all riders">&#9662;</button>
+      <div class="drop" id="drop" hidden>
+        <p id="riders-count"></p>
+        <ul id="riders" role="listbox" aria-label="Riders"></ul>
+      </div>
+    </div>
+    <button type="submit">Ask</button>
+    <button type="button" id="unknown">Try an unknown login</button>
+    <button type="button" id="compare-button" aria-pressed="false">Compare two riders</button>
+  </form>
+</header>
+
+<nav class="line" aria-label="Time on 14 December">
+  <span class="line-title">Monday morning, 14 December</span>
+  <div class="track">
+    <input type="range" id="time" min="0" value="0" step="1" aria-label="Time of day">
+    <div id="ticks"></div>
+  </div>
+</nav>
+
+<main>
+  <section id="single">
+    <div class="asked" id="asked"><span class="who" id="who"></span><p id="question-text"></p></div>
+    <div id="answer"></div>
+
+    <div class="tools" id="tools">
+      <button type="button" id="replay">Replay event twice</button>
+      <label><input type="checkbox" id="ai-toggle"> AI wording</label>
+    </div>
+    <p class="ai-note" id="ai-note" hidden></p>
+    <pre id="ai-facts" hidden></pre>
+    <div class="result" id="replay-result" hidden></div>
+
+    <details id="proof">
+      <summary>Show proof</summary>
+      <div id="news" class="news" hidden></div>
+      <div id="groups"></div>
+      <article class="rejected"><h3>Looks right, but rejected</h3><ul id="rejected"></ul></article>
+    </details>
+  </section>
+
+  <section id="compare" hidden></section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
